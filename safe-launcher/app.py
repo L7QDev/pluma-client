@@ -153,9 +153,9 @@ def _to_java_int32(val: int) -> int:
 
 def _find_icon_path() -> Path | None:
     candidates = (
-        ASSETS_DIR / 'Clara-Client identidade' / '07-aplicativo' / 'pluma-client.ico',
+        ASSETS_DIR / 'pluma-client.ico',
         ASSETS_DIR / 'pluma.ico',
-        BASE / 'assets' / 'Clara-Client identidade' / '07-aplicativo' / 'pluma-client.ico',
+        BASE / 'assets' / 'pluma-client.ico',
         BASE / 'assets' / 'pluma.ico',
     )
     for p in candidates:

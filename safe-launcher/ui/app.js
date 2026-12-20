@@ -248,7 +248,7 @@ function complianceHTML() {
     </div>
     <div class="grid2">
       <div class="card"><h3>Autenticação Microsoft OAuth 2.0 + PKCE</h3>
-        <p>O login abre exclusivamente o navegador padrão do sistema operacional em <code>login.microsoftonline.com</code> (RFC 8252 loopback em <code>127.0.0.1</code>, PKCE S256, sem WebView embutida e sem segredo de cliente). Escopos estritamente limitados a <code>XboxLive.signin offline_access</code>.</p></div>
+        <p>O login abre exclusivamente o navegador padrão do sistema operacional em <code>login.microsoftonline.com</code> (RFC 8252 loopback em <code>http://localhost/callback</code>, PKCE S256, sem WebView embutida e sem segredo de cliente). Escopos estritamente limitados a <code>XboxLive.signin offline_access</code>.</p></div>
       <div class="card"><h3>Verificação Obrigatória de Licença</h3>
         <p>Após Xbox Live e XSTS (<code>rp://api.minecraftservices.com/</code>), o launcher valida obrigatoriamente <code>/entitlements/mcstore</code> e <code>/minecraft/profile</code>. Contas sem licença legítima de Java Edition são bloqueadas; não existe modo offline/cracked.</p></div>
       <div class="card"><h3>Segurança de Tokens (Windows DPAPI)</h3>

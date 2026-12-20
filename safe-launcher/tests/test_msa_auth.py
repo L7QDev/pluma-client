@@ -138,6 +138,47 @@ class MsaAuthSecurityTests(unittest.TestCase):
         self.assertNotIn('99999', safe)
         self.assertIn('<REDACTED>', safe)
 
+    def test_interactive_login_uses_localhost_callback_redirect_uri(self):
+        import urllib.parse
+        import urllib.request
+
+        with tempfile.TemporaryDirectory() as folder:
+            store = msa_auth.MsaSessionStore(Path(folder))
+            store.save_client_id('12345678-1234-4321-abcd-1234567890ab')
+
+            captured = {}
+
+            def fake_browser(url):
+                captured['auth_url'] = url
+                parsed = urllib.parse.urlsplit(url)
+                params = urllib.parse.parse_qs(parsed.query)
+                redir = params['redirect_uri'][0]
+                captured['redirect_uri'] = redir
+                state = params['state'][0]
+                urllib.request.urlopen(f'{redir}?code=auth_code_xyz&state={state}', timeout=5).read()
+                return True
+
+            fake_session = {
+                'username': 'LicensedPlayer',
+                'uuid': '0123456789abcdef0123456789abcdef',
+                'xuid': '2535400001',
+                'skin_url': '',
+                'entitlements': ['product_minecraft'],
+                'mc_access_token': 'eyJhbGciOiJSUzI1NiJ9.mock_mc_jwt_token',
+                'mc_expires_at': 9999999999.0,
+                'msa_refresh_token': 'refresh_tok',
+                'msa_expires_at': 9999999999.0,
+            }
+            with patch('msa_auth.webbrowser.open', side_effect=fake_browser), \
+                 patch('msa_auth.exchange_authorization_code', return_value={'msa_access_token': 'm', 'msa_refresh_token': 'r', 'msa_expires_at': 9999999999.0}) as exch, \
+                 patch('msa_auth.complete_minecraft_chain', return_value=fake_session):
+                acct = store.sign_in_interactive(timeout_seconds=10)
+
+            self.assertRegex(captured['redirect_uri'], r'^http://localhost:\d+/callback$')
+            self.assertEqual(exch.call_args[0][2], captured['redirect_uri'])
+            self.assertTrue(acct['authenticated'])
+            self.assertEqual(acct['username'], 'LicensedPlayer')
+
 
 if __name__ == '__main__':
     unittest.main()

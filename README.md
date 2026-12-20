@@ -27,7 +27,7 @@ Authentication is performed exclusively through **official Microsoft OAuth 2.0 (
 
 ## Key Technical & EULA Safeguards
 
-- **Official Microsoft Authentication Flow:** Public native client using RFC 8252 loopback redirect (`http://127.0.0.1:<ephemeral-port>/callback`), PKCE S256, CSRF `state` validation, and minimal scopes (`XboxLive.signin offline_access`). All auth requests are restricted by an HTTPS host allowlist to `login.microsoftonline.com`, `user.auth.xboxlive.com`, `xsts.auth.xboxlive.com`, and `api.minecraftservices.com`.
+- **Official Microsoft Authentication Flow:** Public native client using RFC 8252 loopback redirect (`http://localhost:<ephemeral-port>/callback`, registered as `http://localhost/callback` in Microsoft Entra ID), PKCE S256, CSRF `state` validation, and minimal scopes (`XboxLive.signin offline_access`). All auth requests are restricted by an HTTPS host allowlist to `login.microsoftonline.com`, `user.auth.xboxlive.com`, `xsts.auth.xboxlive.com`, and `api.minecraftservices.com`.
 - **Mandatory Ownership Enforcement:** `msa_auth.verify_minecraft_ownership_and_profile()` and `core.validate_verified_auth_session()` require a valid Minecraft Services access token, verified Java Edition entitlement (`product_minecraft` / `game_minecraft`), and official UUID/username before launching.
 - **Zero Binary Redistribution:** Official Minecraft `1.8.9.jar`, Mojang libraries, and game assets are downloaded directly from official Mojang/Minecraft HTTPS CDNs (`piston-meta.mojang.com`, `piston-data.mojang.com`, `launchermeta.mojang.com`, `launcher.mojang.com`, `libraries.minecraft.net`, `resources.download.minecraft.net`), and Forge dependencies from `maven.minecraftforge.net`, verified by expected size and SHA-1 digest prior to atomic replacement. OptiFine is not bundled or redistributed; users may optionally import their own `OptiFine_1.8.9_HD_U_M5.jar` downloaded from `https://optifine.net/downloads` (verified by SHA-1).
 - **Fair Play & Original Mojang Assets:** All 47 client-side modules focus strictly on HUD telemetry, visual ergonomics, and rendering performance—vanilla gameplay mechanics remain untouched, and official Mojang player skins and capes are preserved without override.
@@ -65,7 +65,7 @@ pip install -r requirements.txt
 python safe-launcher/app.py
 ```
 
-Configure your Microsoft Entra ID Application (Client) ID in one of three ways:
+Configure your Microsoft Entra ID Application (Client) ID (with Redirect URI `http://localhost/callback` under *Mobile and desktop applications* and *Allow public client flows* enabled) in one of three ways:
 - `safe-launcher/msa_config.json` (`"client_id": "<your-app-uuid>"`)
 - Environment variable `PLUMA_MSA_CLIENT_ID=<your-app-uuid>`
 - Inside the launcher: **Configurações → Conta Microsoft**
@@ -77,19 +77,20 @@ python client/build.py --libs-root "<path-to-minecraft-libraries>"
 
 ### 4. Build Windows Executable & Installer
 ```powershell
+$root = (Get-Location).Path
 python -m PyInstaller --noconfirm --onefile --windowed --name Pluma `
-  --icon "safe-launcher\assets\Clara-Client identidade\07-aplicativo\pluma-client.ico" `
-  --distpath "safe-launcher" --workpath "installer\build\pluma_pyi" --specpath "installer\build\pluma_pyi" `
-  --add-data "safe-launcher\ui;ui" --add-data "safe-launcher\assets;assets" `
-  --add-data "safe-launcher\msa_config.json;." `
+  --icon "$root\safe-launcher\assets\pluma-client.ico" `
+  --distpath "$root\safe-launcher" --workpath "$root\installer\build\pluma_pyi" --specpath "$root\installer\build\pluma_pyi" `
+  --add-data "$root\safe-launcher\ui;ui" --add-data "$root\safe-launcher\assets;assets" `
+  --add-data "$root\safe-launcher\msa_config.json;." `
   --hidden-import webview.platforms.edgechromium --hidden-import pythonnet `
   --exclude-module numpy --exclude-module matplotlib --exclude-module scipy `
-  "safe-launcher\app.py"
+  "$root\safe-launcher\app.py"
 
 python installer/build_installer.py
 ```
 
-Pre-built Windows installer binaries are published under [GitHub Releases](../../releases).
+Pre-built review Windows installer binaries (`PlumaClient-Setup-1.0.0.exe`) are published under [GitHub Releases](../../releases); live Microsoft sign-in activates once the Microsoft Entra ID Application (Client) ID is approved and configured.
 
 ---
 

@@ -23,7 +23,7 @@ def build_payload(payload_zip: Path) -> None:
     engine_jar = LAUNCHER / 'data' / 'libraries' / 'clara' / 'clara-client' / '0.2.0' / 'clara-client-0.2.0.jar'
     forge_meta = LAUNCHER / 'data' / 'loaders' / 'forge-11.15.1.2318.json'
     msa_cfg = LAUNCHER / 'msa_config.json'
-    icon_ico = LAUNCHER / 'assets' / 'Clara-Client identidade' / '07-aplicativo' / 'pluma-client.ico'
+    icon_ico = LAUNCHER / 'assets' / 'pluma-client.ico'
 
     # Strictly zero redistribution of Mojang game JARs or OptiFine JARs.
     required = [
@@ -54,7 +54,7 @@ def build_installer() -> Path:
     payload_zip = WORK_DIR / 'payload.zip'
     build_payload(payload_zip)
 
-    icon_ico = LAUNCHER / 'assets' / 'Clara-Client identidade' / '07-aplicativo' / 'pluma-client.ico'
+    icon_ico = LAUNCHER / 'assets' / 'pluma-client.ico'
     logo_png = LAUNCHER / 'ui' / 'img' / 'logo-compacta.png'
     script = INSTALLER_DIR / 'pluma_installer.py'
 

@@ -1,7 +1,7 @@
 """Official Microsoft OAuth 2.0 + PKCE -> Xbox Live -> XSTS -> Minecraft Services authentication.
 
 Compliance & security invariants:
-- External system browser ONLY (RFC 8252 loopback redirect on 127.0.0.1); never embeds a login WebView.
+- External system browser ONLY (RFC 8252 loopback redirect on http://localhost:<port>/callback); never embeds a login WebView.
 - Public client PKCE S256 with state CSRF protection; never uses or embeds a client secret.
 - Strict HTTPS allowlist limited exclusively to official Microsoft / Xbox Live / Minecraft Services hosts.
 - Mandatory Minecraft: Java Edition ownership verification via /entitlements/mcstore AND /minecraft/profile.
@@ -624,7 +624,7 @@ class MsaSessionStore:
 
         server = HTTPServer(('127.0.0.1', 0), _CallbackHandler)
         port = server.server_address[1]
-        redirect_uri = f'http://127.0.0.1:{port}/callback'
+        redirect_uri = f'http://localhost:{port}/callback'
         srv_thread = threading.Thread(target=server.serve_forever, daemon=True)
         srv_thread.start()
 
