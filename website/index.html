@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pluma Client — Visão, Arquitetura e Conformidade Oficial Minecraft</title>
+  <meta name="description" content="Pluma Client é um launcher e cliente independente para Minecraft: Java Edition 1.8.9, focado em desempenho limpo, integridade criptográfica e autenticação oficial Microsoft/Mojang.">
+  <meta name="theme-color" content="#0F1412">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pluma Client — Leveza, Integridade e Jogo Legítimo">
+  <meta property="og:description" content="Conheça a visão, o propósito e a arquitetura de segurança do Pluma Client para Minecraft: Java Edition 1.8.9 com autenticação oficial Microsoft OAuth 2.0.">
+  <meta property="og:image" content="assets/brand/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Pular para o conteúdo principal</a>
+
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="Pluma Client — Página inicial" data-i18n-aria="aria.homeLink">
+        <img class="brand-logo" src="assets/brand/pluma-horizontal.svg" alt="Pluma Client">
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal" data-i18n-aria="aria.nav">
+        <a class="nav-link" href="#sobre" data-i18n="nav.about">Sobre</a>
+        <a class="nav-link" href="#visao" data-i18n="nav.vision">Visão</a>
+        <a class="nav-link" href="#autenticacao" data-i18n="nav.auth">Autenticação</a>
+        <a class="nav-link" href="#seguranca" data-i18n="nav.security">Segurança</a>
+        <a class="nav-link" href="#roteiro" data-i18n="nav.roadmap">Roteiro</a>
+        <a class="nav-link" href="#transparencia" data-i18n="nav.transparency">Transparência</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-aria="aria.lang">
+          <button type="button" class="lang-btn active" data-set-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--secondary btn--sm header-cta" href="#autenticacao" data-i18n="nav.cta">Revisão Mojang</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menu" data-i18n-aria="aria.menuOpen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menu móvel" data-i18n-aria="aria.mobileNav">
+    <a class="nav-link" href="#sobre" data-i18n="nav.about">Sobre</a>
+    <a class="nav-link" href="#visao" data-i18n="nav.vision">Visão</a>
+    <a class="nav-link" href="#autenticacao" data-i18n="nav.auth">Autenticação</a>
+    <a class="nav-link" href="#seguranca" data-i18n="nav.security">Segurança</a>
+    <a class="nav-link" href="#roteiro" data-i18n="nav.roadmap">Roteiro</a>
+    <a class="nav-link" href="#transparencia" data-i18n="nav.transparency">Transparência</a>
+    <a class="nav-link" href="privacy.html" data-i18n="footer.privacy">Política de Privacidade</a>
+    <a class="nav-link" href="terms.html" data-i18n="footer.terms">Termos de Uso</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Minecraft: Java Edition 1.8.9 • Projeto em Revisão para Login Oficial Microsoft</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n-html="hero.title">
+            Engenharia limpa, confiança e <span class="accent">jogo legítimo</span> no Minecraft.
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            O Pluma Client é um launcher desktop e motor Java 8 independente desenvolvido no Brasil. Nosso propósito é oferecer desempenho estável e interface moderna com total transparência, zero telemetria e compromisso absoluto com a autenticação oficial da Microsoft e da Mojang.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn--primary" href="#visao" data-i18n="hero.ctaPrimary">Conhecer Visão e Objetivo</a>
+            <a class="btn btn--secondary" href="#autenticacao" data-i18n="hero.ctaSecondary">Fluxo de Autenticação Mojang</a>
+          </div>
+
+          <div class="hero-assurances">
+            <span class="assurance-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-i18n="hero.assure1">Exige licença original</span>
+            </span>
+            <span class="assurance-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span data-i18n="hero.assure2">Zero anúncios ou adware</span>
+            </span>
+            <span class="assurance-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="hero.assure3">Downloads 100% CDN Mojang</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Architectural Showcase -->
+        <div class="showcase-shell" aria-label="Prévia técnica da arquitetura do Pluma Client">
+          <img class="showcase-pixels" src="assets/icons/pixels.svg" alt="" aria-hidden="true">
+
+          <div class="showcase-topbar">
+            <div class="showcase-tabs" role="tablist" aria-label="Visualizações do projeto" data-i18n-aria="aria.showcase">
+              <button type="button" class="showcase-tab active" role="tab" aria-selected="true" data-showcase="launcher" data-i18n="showcase.tab1">01 · Launcher</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase="ingame" data-i18n="showcase.tab2">02 · In-Game</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase="oauth" data-i18n="showcase.tab3">03 · OAuth 2.0</button>
+            </div>
+            <div class="showcase-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="showcase-body">
+            <!-- Panel 1: Launcher UI -->
+            <div class="showcase-panel active" id="panel-launcher" role="tabpanel">
+              <div class="launcher-mock">
+                <div class="launcher-mock__side">
+                  <div class="launcher-mock__brand">
+                    <img src="assets/brand/pluma-compacta.svg" alt="Pluma Client">
+                  </div>
+                  <div class="launcher-mock__nav-item active" data-i18n="mock.navHome">Início</div>
+                  <div class="launcher-mock__nav-item" data-i18n="mock.navVersions">Versões</div>
+                  <div class="launcher-mock__nav-item" data-i18n="mock.navMods">Módulos</div>
+                  <div class="launcher-mock__nav-item" data-i18n="mock.navSettings">Integridade</div>
+                  <div class="launcher-mock__side-foot">Pluma Desktop</div>
+                </div>
+
+                <div class="launcher-mock__main">
+                  <div class="launcher-mock__top">
+                    <div class="launcher-mock__greeting"><span data-i18n="mock.hello">Ambiente</span> <b>Pluma 1.8.9</b></div>
+                    <div class="launcher-mock__auth-pill" data-i18n="mock.authTarget">Alvo: Microsoft OAuth</div>
+                  </div>
+
+                  <div class="launcher-mock__hero">
+                    <img class="launcher-mock__hero-bg" src="assets/media/banner.jpg" alt="Cenário ilustrativo do launcher Pluma Client">
+                    <img class="launcher-mock__mc" src="assets/brand/pluma-compacta.svg" alt="Pluma Client" style="max-width:155px">
+                    <div class="launcher-mock__edition">FOR MINECRAFT: JAVA EDITION 1.8.9</div>
+                    <div class="launcher-mock__pill">
+                      <img src="assets/media/grass.png" alt="">
+                      <span>1.8.9 • Standalone</span>
+                    </div>
+                    <div class="launcher-mock__play" data-i18n="mock.launchLabel">RUNTIME VERIFICADO</div>
+                  </div>
+
+                  <div class="launcher-mock__meta">
+                    <div class="launcher-mock__stat">
+                      <span data-i18n="mock.stat1Lbl">Origem</span>
+                      <strong data-i18n="mock.stat1Val">HTTPS Mojang</strong>
+                    </div>
+                    <div class="launcher-mock__stat">
+                      <span data-i18n="mock.stat2Lbl">Integridade</span>
+                      <strong>SHA-1 + Size</strong>
+                    </div>
+                    <div class="launcher-mock__stat">
+                      <span data-i18n="mock.stat3Lbl">Isolamento</span>
+                      <strong data-i18n="mock.stat3Val">Por perfil</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: In-Game UI -->
+            <div class="showcase-panel" id="panel-ingame" role="tabpanel">
+              <div class="ingame-mock">
+                <img class="ingame-mock__bg" src="assets/media/panorama.jpg" alt="Panorama do menu interno do Pluma Client">
+                <div class="ingame-mock__hud-top">
+                  <div class="ingame-hud-chip"><b>Entity Culling</b> · 13×13 DDA</div>
+                  <div class="ingame-hud-chip"><b>Right Shift</b> · HUD Editor</div>
+                </div>
+                <div class="ingame-mock__center">
+                  <img class="ingame-mock__logo" src="assets/brand/pluma-vertical.svg" alt="Emblema Pluma Client">
+                  <div class="ingame-mock__btns">
+                    <div class="ingame-btn ingame-btn--full" data-i18n="mock.singleplayer">Um jogador</div>
+                    <div class="ingame-btn ingame-btn--full ingame-btn--emerald" data-i18n="mock.multiplayer">Multijogador</div>
+                    <div class="ingame-btn" data-i18n="mock.mods">Módulos (47)</div>
+                    <div class="ingame-btn" data-i18n="mock.options">Opções</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: OAuth Blueprint -->
+            <div class="showcase-panel" id="panel-oauth" role="tabpanel">
+              <div class="oauth-mini">
+                <div class="oauth-mini__head">
+                  <span class="oauth-mini__title" data-i18n="mock.oauthTitle">Fluxo de Autenticação Sem Senha Local</span>
+                  <span class="oauth-mini__tag">OAuth 2.0 + PKCE</span>
+                </div>
+                <div class="oauth-mini__chain">
+                  <div class="oauth-mini__node">
+                    <div>
+                      <strong data-i18n="mock.step1">1. Microsoft Identity</strong>
+                      <span>login.live.com / oauth20_authorize</span>
+                    </div>
+                    <span class="oauth-mini__badge">PKCE</span>
+                  </div>
+                  <div class="oauth-mini__node">
+                    <div>
+                      <strong data-i18n="mock.step2">2. Xbox Live &amp; XSTS</strong>
+                      <span>user.auth.xboxlive.com → xsts.auth</span>
+                    </div>
+                    <span class="oauth-mini__badge">Token Exchange</span>
+                  </div>
+                  <div class="oauth-mini__node">
+                    <div>
+                      <strong data-i18n="mock.step3">3. Minecraft Services &amp; Licença</strong>
+                      <span>api.minecraftservices.com/entitlements</span>
+                    </div>
+                    <span class="oauth-mini__badge" data-i18n="mock.verified">Verificado</span>
+                  </div>
+                </div>
+                <div class="oauth-mini__foot" data-i18n="mock.oauthFoot">
+                  O Pluma Client nunca intercepta, lê ou armazena credenciais Microsoft do usuário.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Project Section -->
+    <section class="section section--alt" id="sobre">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="about.eyebrow">Sobre o Projeto</span>
+          <h2 class="section-title" data-i18n="about.title">Um cliente construído do zero em torno de segurança e respeito ao ecossistema.</h2>
+          <p class="section-desc" data-i18n="about.desc">
+            O Pluma Client nasceu da necessidade de oferecer à comunidade de Minecraft 1.8.9 uma alternativa moderna, auditável e livre de práticas invasivas comuns em launchers paralelos.
+          </p>
+        </div>
+
+        <div class="metrics-strip">
+          <article class="metric-card">
+            <div class="metric-value">100%</div>
+            <div class="metric-label" data-i18n="metric1.label">Fontes Oficiais</div>
+            <p class="metric-sub" data-i18n="metric1.sub">Bibliotecas, manifestos e assets obtidos exclusivamente das CDNs oficiais da Mojang e Forge via HTTPS.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-value">SHA-1</div>
+            <div class="metric-label" data-i18n="metric2.label">Integridade Verificada</div>
+            <p class="metric-sub" data-i18n="metric2.sub">Cada artefato tem tamanho e resumo criptográfico conferidos antes da substituição atômica em disco.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-value">47</div>
+            <div class="metric-label" data-i18n="metric3.label">Módulos Zero-Cost</div>
+            <p class="metric-sub" data-i18n="metric3.sub">Registro particionado no motor Java 8 garante que módulos desativados consumam zero ciclos por frame.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-value">0</div>
+            <div class="metric-label" data-i18n="metric4.label">Anúncios ou Telemetria</div>
+            <p class="metric-sub" data-i18n="metric4.sub">Sem software embutido, sem navegadores ocultos, sem envio de estatísticas ou coleta de dados.</p>
+          </article>
+        </div>
+
+        <div class="about-split">
+          <div class="about-prose">
+            <p data-i18n="about.p1">
+              Muitos jogadores acabam recorrendo a launchers de terceiros que enfraquecem validações TLS, redirecionam downloads para espelhos não oficiais ou embutem ofertas comerciais indesejadas. O Pluma Client foi projetado justamente na direção oposta: código próprio, limpo e verificável.
+            </p>
+            <p data-i18n="about.p2">
+              Nossa arquitetura separa claramente o launcher desktop (responsável pelo isolamento de diretórios, checagem de integridade e preparação segura do ambiente JVM) do motor Java 8 in-game, dedicado a estabilidade de quadros, ergonomia visual e personalização legítima de HUD.
+            </p>
+            <p data-i18n="about.p3">
+              Neste momento, nosso foco institucional é concluir a integração oficial de autenticação da Microsoft e da Mojang, permitindo que todos os usuários acessem o cliente exclusivamente com suas contas licenciadas de Minecraft: Java Edition.
+            </p>
+          </div>
+
+          <aside class="about-card">
+            <div class="about-card__title">
+              <img class="about-card__icon" src="assets/brand/pluma-pena.svg" alt="">
+              <span data-i18n="about.specTitle">Ficha Técnica do Projeto</span>
+            </div>
+            <ul class="spec-list">
+              <li>
+                <span data-i18n="spec.nameLbl">Nome oficial</span>
+                <strong>Pluma Client</strong>
+              </li>
+              <li>
+                <span data-i18n="spec.verLbl">Versão alvo</span>
+                <strong>Minecraft: Java Edition 1.8.9</strong>
+              </li>
+              <li>
+                <span data-i18n="spec.loadersLbl">Loaders suportados</span>
+                <strong>Standalone 1.8.9 / Forge 2318 / OptiFine (BYO)</strong>
+              </li>
+              <li>
+                <span data-i18n="spec.authLbl">Autenticação pretendida</span>
+                <strong data-i18n="spec.authVal">Microsoft OAuth 2.0 / Xbox Live</strong>
+              </li>
+              <li>
+                <span data-i18n="spec.langLbl">Idiomas do ecossistema</span>
+                <strong data-i18n="spec.langVal">Português (BR) e Inglês</strong>
+              </li>
+              <li>
+                <span data-i18n="spec.statusLbl">Status atual</span>
+                <strong data-i18n="spec.statusVal">Solicitação de acesso Mojang</strong>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision & Main Objective Section -->
+    <section class="section" id="visao">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="vision.eyebrow">Visão e Objetivo Principal</span>
+          <h2 class="section-title" data-i18n="vision.title">Por que o Pluma Client existe e onde queremos chegar.</h2>
+          <p class="section-desc" data-i18n="vision.desc">
+            Mais do que otimizar FPS, nossa meta é estabelecer um cliente transparente, ético e tecnicamente sólido — onde a confiança do jogador e a conformidade com a Mojang caminham juntas desde o primeiro dia.
+          </p>
+        </div>
+
+        <div class="vision-grid">
+          <article class="vision-card vision-card--primary">
+            <span class="vision-tag" data-i18n="vision.mainTag">Objetivo Principal</span>
+            <h3 data-i18n="vision.mainTitle">Operar exclusivamente com contas oficiais e arquitetura verificável</h3>
+            <p data-i18n="vision.mainDesc">
+              Nosso objetivo imediato e central é integrar a autenticação oficial Microsoft / Xbox Live / Minecraft Services ao Pluma Client. Queremos que cada sessão iniciada pelo launcher represente uma licença legítima de Minecraft: Java Edition, eliminando qualquer dependência de perfis locais provisórios e garantindo acesso seguro aos servidores oficiais da comunidade.
+            </p>
+          </article>
+
+          <article class="vision-card">
+            <span class="vision-tag" data-i18n="vision.longTag">Nossa Visão</span>
+            <h3 data-i18n="vision.longTitle">Elevar o padrão de engenharia dos clientes comunitários</h3>
+            <p data-i18n="vision.longDesc">
+              Enxergamos um cenário onde jogadores brasileiros e internacionais não precisam escolher entre desempenho na versão 1.8.9 e segurança digital. Nossa visão é consolidar o Pluma Client como referência de software respeitoso, gratuito para usar, com marca própria autêntica e aderência total ao Minecraft EULA e às diretrizes da Mojang Studios.
+            </p>
+          </article>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <img src="assets/icons/desempenho.svg" alt="" aria-hidden="true">
+            </div>
+            <h3 data-i18n="pillar1.title">Desempenho sem Adulteração</h3>
+            <p data-i18n="pillar1.desc">
+              Otimizações focadas em renderização e gerenciamento de memória JVM (G1GC + oclusão assíncrona de entidades), preservando integralmente a física e as regras do jogo original.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <img src="assets/icons/camadas.svg" alt="" aria-hidden="true">
+            </div>
+            <h3 data-i18n="pillar2.title">Isolamento e Higiene Local</h3>
+            <p data-i18n="pillar2.desc">
+              Perfis separados em disco protegem mundos e configurações existentes contra conflitos entre OptiFine e Forge, rejeitando atalhos inseguros ou manipulação externa de pastas.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <img src="assets/icons/controle.svg" alt="" aria-hidden="true">
+            </div>
+            <h3 data-i18n="pillar3.title">Ergonomia Fair-Play</h3>
+            <p data-i18n="pillar3.desc">
+              Todos os 47 módulos nativos atuam apenas em HUD, informações visuais e conforto do jogador (FPS, CPS, Keystrokes, Zoom, Editor de HUD), sem automações ilegítimas ou vantagens injustas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Microsoft & Mojang Authentication Section -->
+    <section class="section section--alt" id="autenticacao">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="auth.eyebrow">Integração Microsoft &amp; Mojang</span>
+          <h2 class="section-title" data-i18n="auth.title">Arquitetura de autenticação oficial preparada para aprovação da Mojang.</h2>
+          <p class="section-desc" data-i18n="auth.desc">
+            Este portal documenta de forma transparente como o Pluma Client implementará o fluxo oficial Microsoft OAuth 2.0 e Minecraft Services API após a autorização da nossa aplicação.
+          </p>
+        </div>
+
+        <div class="auth-layout">
+          <div class="flow-steps" role="tablist" aria-label="Etapas do fluxo de autenticação oficial" data-i18n-aria="aria.flowTabs">
+            <button type="button" class="flow-step active" data-flow-step="0" role="tab" aria-selected="true">
+              <span class="flow-num">01</span>
+              <div>
+                <div class="flow-step__title" data-i18n="flow.s1Title">Autorização Microsoft OAuth 2.0 + PKCE</div>
+                <div class="flow-step__endpoint">login.live.com / login.microsoftonline.com</div>
+                <p class="flow-step__summary" data-i18n="flow.s1Summary">O jogador autentica diretamente na página oficial da Microsoft com código verificador PKCE.</p>
+              </div>
+            </button>
+
+            <button type="button" class="flow-step" data-flow-step="1" role="tab" aria-selected="false">
+              <span class="flow-num">02</span>
+              <div>
+                <div class="flow-step__title" data-i18n="flow.s2Title">Autenticação Xbox Live (XBL)</div>
+                <div class="flow-step__endpoint">user.auth.xboxlive.com/user/authenticate</div>
+                <p class="flow-step__summary" data-i18n="flow.s2Summary">O token RPS emitido pela Microsoft é trocado por um token Xbox Live válido.</p>
+              </div>
+            </button>
+
+            <button type="button" class="flow-step" data-flow-step="2" role="tab" aria-selected="false">
+              <span class="flow-num">03</span>
+              <div>
+                <div class="flow-step__title" data-i18n="flow.s3Title">Token de Segurança XSTS</div>
+                <div class="flow-step__endpoint">xsts.auth.xboxlive.com/xsts/authorize</div>
+                <p class="flow-step__summary" data-i18n="flow.s3Summary">Solicitação restrita ao relying party oficial dos serviços Minecraft.</p>
+              </div>
+            </button>
+
+            <button type="button" class="flow-step" data-flow-step="3" role="tab" aria-selected="false">
+              <span class="flow-num">04</span>
+              <div>
+                <div class="flow-step__title" data-i18n="flow.s4Title">Sessão Minecraft &amp; Checagem de Licença</div>
+                <div class="flow-step__endpoint">api.minecraftservices.com/authentication/login_with_xbox</div>
+                <p class="flow-step__summary" data-i18n="flow.s4Summary">Validação de titularidade (entitlements) e entrega do token de sessão oficial ao jogo.</p>
+              </div>
+            </button>
+          </div>
+
+          <aside class="auth-inspector">
+            <div class="auth-inspector__head">
+              <h3 data-i18n="auth.inspectorTitle">Detalhes de Conformidade Técnica</h3>
+              <span class="auth-inspector__badge" id="flowBadge">STEP 01 · PKCE</span>
+            </div>
+            <div class="auth-inspector__body">
+              <div class="auth-detail-box" id="flowDetailBox">
+                <h4 id="flowDetailTitle">Autenticação direta nos servidores Microsoft</h4>
+                <p id="flowDetailDesc">
+                  A janela de login abre exclusivamente a URL oficial da Microsoft utilizando Proof Key for Code Exchange (PKCE). O Pluma Client jamais renderiza formulários próprios de senha nem tem acesso às credenciais digitadas pelo jogador.
+                </p>
+                <div class="auth-detail-meta" id="flowDetailMeta">
+                  <span class="meta-chip">Escopo: XboxLive.signin</span>
+                  <span class="meta-chip">Zero coleta de senha</span>
+                  <span class="meta-chip">TLS 1.2+</span>
+                </div>
+              </div>
+
+              <ul class="compliance-list">
+                <li>
+                  <span class="compliance-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span data-i18n="comp.c1">Exige propriedade verificada de Minecraft: Java Edition (sem suporte a contas piratas ou bypass de autenticação).</span>
+                </li>
+                <li>
+                  <span class="compliance-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span data-i18n="comp.c2">Nenhuma redistribuição de arquivos da Mojang: o cliente baixa os binários originais diretamente dos servidores oficiais no PC do usuário.</span>
+                </li>
+                <li>
+                  <span class="compliance-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span data-i18n="comp.c3">Tokens locais criptografados em repouso pelo sistema operacional e revogáveis a qualquer momento com 1 clique.</span>
+                </li>
+                <li>
+                  <span class="compliance-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span data-i18n="comp.c4">Identidade visual autoral (Pena Pluma) em conformidade com as Brand &amp; Asset Guidelines e aviso explícito de não afiliação.</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Engineering Section -->
+    <section class="section" id="seguranca">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="sec.eyebrow">Segurança &amp; Engenharia</span>
+          <h2 class="section-title" data-i18n="sec.title">Proteções concretas já implementadas na base de código.</h2>
+          <p class="section-desc" data-i18n="sec.desc">
+            Confiança não se constrói apenas com discurso: o launcher e o motor do Pluma Client adotam controles rígidos de rede, sistema de arquivos e execução em memória.
+          </p>
+        </div>
+
+        <div class="security-grid">
+          <article class="sec-card">
+            <div class="sec-card__top">
+              <span class="sec-card__code">check_url() · OfficialRedirect</span>
+            </div>
+            <h3 data-i18n="sec.card1Title">Validação TLS e bloqueio de redirecionamentos</h3>
+            <p data-i18n="sec.card1Desc">
+              Todas as requisições exigem HTTPS na porta 443 com validação padrão de certificado e hostname. Caso qualquer servidor responda com redirecionamento HTTP para fora da allowlist oficial, a transferência é abortada imediatamente.
+            </p>
+          </article>
+
+          <article class="sec-card">
+            <div class="sec-card__top">
+              <span class="sec-card__code">download() · atomic_bytes()</span>
+            </div>
+            <h3 data-i18n="sec.card2Title">Verificação SHA-1 e gravação atômica</h3>
+            <p data-i18n="sec.card2Desc">
+              Manifestos, bibliotecas e assets passam por verificação rigorosa de tamanho esperado e hash SHA-1 em arquivos temporários isolados antes da substituição atômica, impedindo corrupção ou adulteração silenciosa.
+            </p>
+          </article>
+
+          <article class="sec-card">
+            <div class="sec-card__top">
+              <span class="sec-card__code">confined() · process_stamp()</span>
+            </div>
+            <h3 data-i18n="sec.card3Title">Confinamento de caminhos e execução sem shell</h3>
+            <p data-i18n="sec.card3Desc">
+              Caminhos do manifesto são validados contra path traversal, symlinks e NTFS junctions. O Minecraft é iniciado por lista explícita de argumentos sem invocar shell, com bloqueio seguro de instância duplicada por timestamp de processo.
+            </p>
+          </article>
+
+          <article class="sec-card">
+            <div class="sec-card__top">
+              <span class="sec-card__code">EntityCullingEngine · ModuleManager</span>
+            </div>
+            <h3 data-i18n="sec.card4Title">Engine Java 8 assíncrona sem alocação em loop</h3>
+            <p data-i18n="sec.card4Desc">
+              O motor realiza raymarching voxel 3D Amanatides-Woo em grade 13×13 chunks fora da thread principal usando tabelas pré-alocadas em anel (zero GC por tick e zero chamada à API do jogo fora da thread de cliente).
+            </p>
+          </article>
+        </div>
+
+        <div class="allowlist-box">
+          <div>
+            <h3 data-i18n="sec.allowTitle">Domínios Permitidos no Launcher (Allowlist Estrita)</h3>
+            <p data-i18n="sec.allowDesc">
+              Nenhuma biblioteca ou binário de jogo é baixado de espelhos desconhecidos. Apenas os hosts oficiais listados ao lado têm permissão de tráfego no módulo de instalação e verificação.
+            </p>
+          </div>
+          <div class="host-pills" aria-label="Lista de hosts oficiais permitidos" data-i18n-aria="aria.allowlist">
+            <span class="host-pill">piston-meta.mojang.com</span>
+            <span class="host-pill">piston-data.mojang.com</span>
+            <span class="host-pill">launchermeta.mojang.com</span>
+            <span class="host-pill">launcher.mojang.com</span>
+            <span class="host-pill">libraries.minecraft.net</span>
+            <span class="host-pill">resources.download.minecraft.net</span>
+            <span class="host-pill">maven.minecraftforge.net</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="section section--alt" id="roteiro">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="roadmap.eyebrow">Roteiro e Momento Atual</span>
+          <h2 class="section-title" data-i18n="roadmap.title">Onde o Pluma Client está hoje e os próximos passos.</h2>
+          <p class="section-desc" data-i18n="roadmap.desc">
+            Não disponibilizamos downloads públicos prematuros antes de concluir a integração oficial com a Microsoft e a Mojang. Seguimos um cronograma responsável em quatro etapas.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card">
+            <span class="roadmap-status roadmap-status--done" data-i18n="road.s1Badge">Fase 01 · Concluída</span>
+            <h3 data-i18n="road.s1Title">Motor &amp; Launcher Seguro</h3>
+            <p data-i18n="road.s1Desc">
+              Construção do launcher independente em Python/WebView, motor Java 8 com 47 módulos nativos, Entity Culling assíncrono e identidade visual completa do Pluma Client.
+            </p>
+          </article>
+
+          <article class="roadmap-card is-current">
+            <span class="roadmap-status roadmap-status--active" data-i18n="road.s2Badge">Fase 02 · Atual</span>
+            <h3 data-i18n="road.s2Title">Revisão Mojang / Microsoft</h3>
+            <p data-i18n="road.s2Desc">
+              Publicação deste portal institucional, políticas de privacidade e termos de uso para submissão e análise do pedido de acesso ao login oficial Microsoft/Mojang.
+            </p>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-status roadmap-status--next" data-i18n="road.s3Badge">Fase 03 · Próxima</span>
+            <h3 data-i18n="road.s3Title">Integração OAuth &amp; Beta</h3>
+            <p data-i18n="road.s3Desc">
+              Implementação do fluxo OAuth 2.0 + PKCE após aprovação, validação de posse do jogo e testes fechados exclusivamente com jogadores detentores de licença oficial.
+            </p>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-status roadmap-status--next" data-i18n="road.s4Badge">Fase 04 · Lançamento</span>
+            <h3 data-i18n="road.s4Title">Acesso Público Gratuito</h3>
+            <p data-i18n="road.s4Desc">
+              Abertura gratuita do launcher verificado, documentação técnica pública e suporte comunitário contínuo em Português e Inglês.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Transparency Contact Section -->
+    <section class="section" id="transparencia">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="trans.eyebrow">Transparência &amp; Verificação</span>
+          <h2 class="section-title" data-i18n="trans.title">Perguntas essenciais e canais institucionais.</h2>
+          <p class="section-desc" data-i18n="trans.desc">
+            Respostas diretas para revisores da Mojang/Microsoft e membros interessados em entender os limites e compromissos do projeto.
+          </p>
+        </div>
+
+        <div class="transparency-grid">
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span data-i18n="faq.q1">O Pluma Client permitirá jogar sem uma conta original do Minecraft?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer" data-i18n="faq.a1">
+                Não. O objetivo principal deste site e da nossa solicitação à Mojang é justamente viabilizar a autenticação oficial Microsoft/Mojang com verificação de titularidade (entitlements), exigindo que todo usuário possua uma licença legítima de Minecraft: Java Edition.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.q2">Por que o link de download ainda não está disponível nesta página?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer" data-i18n="faq.a2">
+                Porque nossa prioridade atual é a transparência do projeto e a aprovação formal do fluxo oficial de login Microsoft/Mojang. A distribuição pública só ocorrerá após essa integração estar concluída e validada.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.q3">Como o cliente lida com dados pessoais e credenciais da conta Microsoft?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer" data-i18n="faq.a3">
+                O usuário realiza o login diretamente na interface oficial da Microsoft via OAuth 2.0 + PKCE. O Pluma Client nunca tem acesso à senha da conta e não envia dados de autenticação ou telemetria para servidores externos do projeto.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.q4">O Pluma Client altera a jogabilidade competitiva ou burla servidores?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer" data-i18n="faq.a4">
+                Não. Os módulos do Pluma Client são estritamente voltados para informações de HUD, qualidade de vida visual e otimização de renderização no lado do cliente, sem automação de combate, manipulação de pacotes de rede ou vantagens injustas.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.q5">O Pluma Client possui algum vínculo oficial com a Mojang ou Microsoft?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer" data-i18n="faq.a5">
+                Não. O Pluma Client é um projeto independente e não é afiliado, aprovado ou associado à Mojang Studios ou à Microsoft Corporation. Todas as marcas registradas pertencem aos seus respectivos titulares.
+              </div>
+            </div>
+          </div>
+
+          <aside class="contact-panel">
+            <div class="contact-panel__brand">
+              <img class="contact-panel__avatar" src="assets/brand/pluma-avatar.svg" alt="Avatar Pluma Client">
+              <div>
+                <h3 data-i18n="contact.title">Contato &amp; Documentação</h3>
+                <div class="contact-panel__sub" data-i18n="contact.sub">Canal oficial para revisão Mojang e suporte</div>
+              </div>
+            </div>
+
+            <p data-i18n="contact.desc">
+              Para fins de auditoria do pedido de acesso à API Minecraft Services / Azure OAuth ou esclarecimentos técnicos sobre o projeto, utilize o canal oficial abaixo e consulte nossos documentos legais.
+            </p>
+
+            <div class="contact-rows">
+              <div class="contact-row">
+                <div>
+                  <span data-i18n="contact.emailLbl">E-mail institucional</span>
+                  <strong data-config="email">contato@plumaclient.com</strong>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm" id="copyEmailBtn" data-i18n="contact.copy">Copiar</button>
+              </div>
+              <div class="contact-row">
+                <div>
+                  <span data-i18n="contact.scopeLbl">Finalidade da solicitação</span>
+                  <strong data-i18n="contact.scopeVal">Login oficial Microsoft / Xbox Live (Java Edition)</strong>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div>
+                  <span data-i18n="contact.policyLbl">Documentação exigida</span>
+                  <strong data-i18n="contact.policyVal">Privacidade (LGPD/GDPR) e Termos EULA</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a class="btn btn--primary btn--sm" href="privacy.html" data-i18n="footer.privacy">Política de Privacidade</a>
+              <a class="btn btn--secondary btn--sm" href="terms.html" data-i18n="footer.terms">Termos de Uso</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/brand/pluma-horizontal.svg" alt="Pluma Client">
+          <p data-i18n="footer.tagline">
+            Launcher independente e motor Java 8 para Minecraft: Java Edition 1.8.9, guiado por transparência técnica, segurança de rede e respeito ao ecossistema oficial.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colProject">Projeto</h4>
+          <ul>
+            <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+            <li><a href="#visao" data-i18n="nav.vision">Visão</a></li>
+            <li><a href="#roteiro" data-i18n="nav.roadmap">Roteiro</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colTech">Conformidade</h4>
+          <ul>
+            <li><a href="#autenticacao" data-i18n="nav.auth">Autenticação</a></li>
+            <li><a href="#seguranca" data-i18n="nav.security">Segurança</a></li>
+            <li><a href="#transparencia" data-i18n="nav.transparency">Transparência</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colLegal">Legal</h4>
+          <ul>
+            <li><a href="privacy.html" data-i18n="footer.privacy">Política de Privacidade</a></li>
+            <li><a href="terms.html" data-i18n="footer.terms">Termos de Uso</a></li>
+            <li><a href="mailto:contato@plumaclient.com" data-config-href="mailto" data-config="email">contato@plumaclient.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-disclaimer" data-i18n="footer.disclaimer">
+          NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. O Pluma Client é um projeto independente e não é afiliado, endossado ou associado à Mojang Studios ou à Microsoft Corporation. "Minecraft" é uma marca registrada da Mojang Synergies AB. O Pluma Client não concede uma licença do jogo e exige uma conta Microsoft com licença oficial adquirida legitimamente.
+        </div>
+        <div class="footer-copy">
+          <span>© <span id="currentYear">2026</span> Pluma Client. <span data-i18n="footer.rights">Todos os direitos reservados sobre a marca e código originais do projeto.</span></span>
+          <span data-i18n="footer.madeIn">Desenvolvido no Brasil • Padrão Obsidian &amp; Aqua Plume</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

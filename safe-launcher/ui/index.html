@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pluma Client</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="brand pywebview-drag-region" id="brandDrag"><img src="img/logo-compacta.png" alt="Pluma Client" draggable="false"></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-bottom">
+      <button class="nav-item minor" data-page="compliance"><span class="ico" data-i="shield"></span><span class="lbl">Conformidade</span></button>
+      <button class="nav-item minor" data-page="settings"><span class="ico" data-i="gear"></span><span class="lbl">Configurações</span></button>
+      <div class="ver">Pluma Client v<span id="appVer">1.0.0</span></div>
+      <div class="side-disclaimer">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
+    </div>
+    <img class="pixels" src="img/pixels.png" alt="" draggable="false">
+  </aside>
+
+  <main class="main">
+    <header class="topbar pywebview-drag-region" id="topbar">
+      <h1 class="hello" id="helloLine"><span>Bem-vindo ao </span><b id="helloNick">Pluma Client</b><span>!</span></h1>
+      <div class="top-right">
+        <button class="icon-btn bell" id="bellBtn" title="Status" aria-label="Status"><span data-i="bell"></span><i class="bell-dot"></i></button>
+        <span class="vsep"></span>
+        <button class="account" id="accountBtn"><span class="head" id="topHead"></span><span class="nick" id="topNick">Entrar com Microsoft</span><i class="online-dot" id="onlineDot"></i><span class="chev" data-i="chevDown"></span></button>
+        <span class="vsep"></span>
+        <button class="icon-btn win" id="winMax" title="Maximizar" aria-label="Maximizar"><span data-i="square"></span></button>
+        <button class="icon-btn win" id="winClose" title="Fechar" aria-label="Fechar"><span data-i="x"></span></button>
+      </div>
+    </header>
+    <div class="pages" id="pages"></div>
+  </main>
+</div>
+<div class="toasts" id="toasts"></div>
+<div class="modal-root" id="modalRoot" hidden></div>
+<div class="grip n" data-edge="n"></div><div class="grip s" data-edge="s"></div><div class="grip e" data-edge="e"></div><div class="grip w" data-edge="w"></div>
+<div class="grip ne" data-edge="ne"></div><div class="grip nw" data-edge="nw"></div><div class="grip se" data-edge="se"></div><div class="grip sw" data-edge="sw"></div>
+<script src="app.js"></script>
+</body>
+</html>

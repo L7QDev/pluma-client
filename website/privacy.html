@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidade — Pluma Client</title>
+  <meta name="description" content="Política de Privacidade do Pluma Client: tratamento transparente de tokens Microsoft OAuth 2.0, armazenamento local e compromisso de zero telemetria.">
+  <meta name="theme-color" content="#0F1412">
+
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Pular para o conteúdo principal</a>
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="Pluma Client — Página inicial" data-i18n-aria="aria.homeLink">
+        <img class="brand-logo" src="assets/brand/pluma-horizontal.svg" alt="Pluma Client">
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal" data-i18n-aria="aria.nav">
+        <a class="nav-link" href="index.html#sobre" data-i18n="nav.about">Sobre</a>
+        <a class="nav-link" href="index.html#visao" data-i18n="nav.vision">Visão</a>
+        <a class="nav-link" href="index.html#autenticacao" data-i18n="nav.auth">Autenticação</a>
+        <a class="nav-link" href="privacy.html" data-i18n="footer.privacy">Política de Privacidade</a>
+        <a class="nav-link" href="terms.html" data-i18n="footer.terms">Termos de Uso</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-aria="aria.lang">
+          <button type="button" class="lang-btn active" data-set-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--secondary btn--sm header-cta" href="index.html" data-i18n="legal.backHome">Voltar ao Projeto</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menu" data-i18n-aria="aria.menuOpen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menu móvel" data-i18n-aria="aria.mobileNav">
+    <a class="nav-link" href="index.html#sobre" data-i18n="nav.about">Sobre</a>
+    <a class="nav-link" href="index.html#visao" data-i18n="nav.vision">Visão</a>
+    <a class="nav-link" href="index.html#autenticacao" data-i18n="nav.auth">Autenticação</a>
+    <a class="nav-link" href="privacy.html" data-i18n="footer.privacy">Política de Privacidade</a>
+    <a class="nav-link" href="terms.html" data-i18n="footer.terms">Termos de Uso</a>
+    <a class="nav-link" href="index.html" data-i18n="legal.backHome">Voltar ao Projeto</a>
+  </nav>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="privacy.eyebrow">Documento Legal &amp; Conformidade</span>
+        <h1 class="section-title" data-i18n="privacy.title">Política de Privacidade</h1>
+        <p class="section-desc" data-i18n="privacy.subtitle">
+          Como o Pluma Client protege a privacidade dos jogadores, lida com tokens de autenticação Microsoft/Mojang e mantém política de zero telemetria.
+        </p>
+        <div class="legal-meta">
+          <span data-i18n="privacy.updated">Última atualização: 20 de dezembro de 2026</span>
+          <span>•</span>
+          <span><span data-i18n="legal.contactPrefix">Contato oficial:</span> <strong data-config="email">contato@plumaclient.com</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container legal-wrap">
+      <aside class="legal-toc" aria-label="Índice do documento" data-i18n-aria="aria.toc">
+        <div class="legal-toc__title" data-i18n="legal.tocTitle">Nesta página</div>
+        <nav>
+          <a href="#priv-1" data-i18n="privacy.toc1">1. Princípio de Privacidade</a>
+          <a href="#priv-2" data-i18n="privacy.toc2">2. Autenticação Microsoft OAuth</a>
+          <a href="#priv-3" data-i18n="privacy.toc3">3. Dados Locais no Dispositivo</a>
+          <a href="#priv-4" data-i18n="privacy.toc4">4. Rede, Terceiros e Discord RPC</a>
+          <a href="#priv-5" data-i18n="privacy.toc5">5. Retenção e Controle do Usuário</a>
+          <a href="#priv-6" data-i18n="privacy.toc6">6. Contato</a>
+        </nav>
+      </aside>
+
+      <article class="legal-article">
+        <section class="legal-block" id="priv-1">
+          <h2 data-i18n="privacy.h1">1. Princípio Fundamental de Privacidade</h2>
+          <p data-i18n="privacy.p1a">
+            O Pluma Client foi desenvolvido sob o princípio de minimização estrita de dados. Não operamos redes de anúncios, corretores de dados, rastreadores comportamentais ou mecanismos ocultos de telemetria dentro do launcher desktop ou do motor Java 8.
+          </p>
+          <p data-i18n="privacy.p1b">
+            Nenhuma informação pessoal é vendida, alugada ou compartilhada com terceiros para fins comerciais ou publicitários.
+          </p>
+        </section>
+
+        <section class="legal-block" id="priv-2">
+          <h2 data-i18n="privacy.h2">2. Autenticação Oficial Microsoft e Mojang (OAuth 2.0)</h2>
+          <p data-i18n="privacy.p2a">
+            Quando habilitado após aprovação oficial da Mojang Studios / Microsoft, o login do usuário ocorre diretamente nos domínios oficiais da Microsoft utilizando OAuth 2.0 com PKCE.
+          </p>
+          <ul>
+            <li data-i18n="privacy.p2li1">O Pluma Client nunca solicita, visualiza, intercepta ou armazena a senha da sua conta Microsoft.</li>
+            <li data-i18n="privacy.p2li2">Os tokens de acesso e atualização (Xbox Live, XSTS e Minecraft Services) são utilizados exclusivamente para validar a posse legítima do Minecraft: Java Edition e iniciar a sessão oficial do jogo.</li>
+            <li data-i18n="privacy.p2li3">Tokens mantidos localmente para conveniência de sessão são protegidos com criptografia nativa do sistema operacional e não são enviados a servidores próprios do Pluma Client.</li>
+          </ul>
+        </section>
+
+        <section class="legal-block" id="priv-3">
+          <h2 data-i18n="privacy.h3">3. Armazenamento Local no Dispositivo</h2>
+          <p data-i18n="privacy.p3a">
+            Preferências de interface, perfis de módulos HUD, alocação de memória JVM, caminho do Java e lista de servidores favoritos permanecem armazenados exclusivamente na pasta de dados local do usuário.
+          </p>
+          <p data-i18n="privacy.p3b">
+            Este site institucional também não utiliza cookies de rastreamento publicitário — apenas salva localmente no navegador (localStorage) a preferência de idioma selecionada (Português ou Inglês).
+          </p>
+        </section>
+
+        <section class="legal-block" id="priv-4">
+          <h2 data-i18n="privacy.h4">4. Conexões de Rede e Serviços de Terceiros</h2>
+          <p data-i18n="privacy.p4a">
+            O módulo de instalação e verificação do launcher realiza requisições HTTPS exclusivamente para domínios oficiais da Mojang, Minecraft, Forge e, durante a autenticação, endpoints oficiais da Microsoft/Xbox Live.
+          </p>
+          <p data-i18n="privacy.p4b">
+            Recursos opcionais, como Discord Rich Presence, dependem de ativação explícita e utilização de ID configurado pelo usuário via comunicação local IPC com o aplicativo Discord instalado no computador.
+          </p>
+        </section>
+
+        <section class="legal-block" id="priv-5">
+          <h2 data-i18n="privacy.h5">5. Retenção, Revogação e Direitos do Titular</h2>
+          <p data-i18n="privacy.p5a">
+            Em conformidade com a LGPD (Brasil) e princípios do GDPR, você mantém controle total sobre seus dados locais e autorizações:
+          </p>
+          <ul>
+            <li data-i18n="privacy.p5li1">Encerrar a sessão remove imediatamente os tokens locais armazenados no dispositivo.</li>
+            <li data-i18n="privacy.p5li2">Você pode revogar o acesso do aplicativo a qualquer momento diretamente nas configurações de segurança e permissões da sua conta Microsoft.</li>
+            <li data-i18n="privacy.p5li3">A desinstalação ou remoção da pasta do cliente apaga todas as configurações e caches locais.</li>
+          </ul>
+        </section>
+
+        <section class="legal-block" id="priv-6">
+          <h2 data-i18n="privacy.h6">6. Contato para Privacidade e Auditoria</h2>
+          <p data-i18n="privacy.p6a">
+            Dúvidas sobre privacidade, solicitações de esclarecimento ou revisões institucionais podem ser encaminhadas para:
+          </p>
+          <p>
+            <strong data-config="email">contato@plumaclient.com</strong>
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0">
+        <div class="footer-disclaimer" data-i18n="footer.disclaimer">
+          NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. O Pluma Client é um projeto independente e não é afiliado, endossado ou associado à Mojang Studios ou à Microsoft Corporation. "Minecraft" é uma marca registrada da Mojang Synergies AB. O Pluma Client não concede uma licença do jogo e exige uma conta Microsoft com licença oficial adquirida legitimamente.
+        </div>
+        <div class="footer-copy">
+          <span>© <span id="currentYear">2026</span> Pluma Client.</span>
+          <span><a href="index.html" data-i18n="legal.backHome">Voltar ao Projeto</a> · <a href="terms.html" data-i18n="footer.terms">Termos de Uso</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

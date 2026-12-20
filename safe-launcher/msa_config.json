@@ -1,0 +1,10 @@
+{
+  "client_id": "",
+  "authority": "https://login.microsoftonline.com/consumers",
+  "scopes": [
+    "XboxLive.signin",
+    "offline_access"
+  ],
+  "flow": "authorization_code_pkce_loopback",
+  "note": "Configure your Microsoft Entra ID Application (Client) ID here, via PLUMA_MSA_CLIENT_ID env var, or inside Settings -> Account."
+}
