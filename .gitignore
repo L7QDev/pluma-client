@@ -1,0 +1,39 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Build outputs & compiled binaries (distributed via GitHub Releases)
+*.exe
+*.jar
+*.class
+client/build/
+installer/build/
+dist/
+build/
+*.spec
+
+# Runtime, user data & encrypted local auth state
+logs/
+*.log
+safe-launcher/data/assets/
+safe-launcher/data/cache/
+safe-launcher/data/instances/
+safe-launcher/data/libraries/
+safe-launcher/data/log-configs/
+safe-launcher/data/runtime/
+safe-launcher/data/versions/
+safe-launcher/data/webview/
+safe-launcher/data/auth-session.dpapi
+safe-launcher/data/msa-client-id.txt
+safe-launcher/data/client-settings.json
+safe-launcher/data/profiles.json
+safe-launcher/data/loaders/*
+!safe-launcher/data/loaders/forge-11.15.1.2318.json
+
+# OS / IDE files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
